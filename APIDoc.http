@@ -1,0 +1,68 @@
+# api call for register user
+POST http://127.0.0.1:8000/register/
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "email": "admin@gmail.com",
+    "password": "adminr@123"
+}
+
+
+# api call for create cloth
+###
+POST http://127.0.0.1:8000/cloth/
+Content-Type: application/json
+Authorization: Basic user:user@123
+
+{
+  "name": "Premium Leather Belt",
+    "brand": "Levis",
+    "category": "ACC",
+    "description": "Genuine leather belt with a brushed metal buckle.",
+    "price": "1100.00",
+    "size": "XL",
+    "color": "Tan",
+    "material": "Leather",
+    "stock": 30,
+    "is_available": true
+}
+
+
+# api call for list clothes
+###
+GET http://127.0.0.1:8000/cloth/
+Accept: application/json
+Authorization: Basic user:user@123
+
+
+# api call for retrieve cloth
+###
+GET http://127.0.0.1:8000/cloth/3/
+Accept: application/json
+Authorization: Basic user:user@123
+
+
+# api call for update cloth
+###
+PUT http://127.0.0.1:8000/cloth/3/
+Content-Type: application/json
+Authorization: Basic user:user@123
+
+{
+  "name": "Summer Floral Dress",
+  "brand": "Zara",
+  "category": "WOMEN",
+  "description": "Lightweight knee-length dress with a floral pattern and adjustable waist tie.",
+  "price": "2399.50",
+  "size": "L",
+  "color": "Pastel Pink",
+  "material": "Rayon"
+}
+
+
+
+# api call for delete cloth
+###
+DELETE http://127.0.0.1:8000/cloth/3/delete/
+Authorization: Basic admin:adminr@123
